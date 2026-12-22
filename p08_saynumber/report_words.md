@@ -82,6 +82,8 @@ A high learning rate (0.01), 500 steps, three seeds.
 
 {latency}
 
+Measured with one thread on 8 logical CPUs that share their physical cores with other work on the same machine. So this is not a clean benchmark, and an idle machine should be faster. Accuracy is not affected.
+
 This model reads the call in both directions, so it can't answer until the caller stops.
 
 ## CTC against attention, for a phone agent

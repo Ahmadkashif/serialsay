@@ -1,0 +1,8 @@
+$ ./vl -m p08_saynumber lookup --serial 12485860
+records on file                                    2000
+typed                                              12485860
+outcome                                            offer
+  12485861  1 edit away
+  12485863  1 edit away
+  12485864  1 edit away
+I heard 124 858 60. No exact match. The closest: 124 858 61, or 124 858 63, or 124 858 64. Is it one of these?

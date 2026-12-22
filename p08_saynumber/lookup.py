@@ -73,7 +73,7 @@ def say(decision: Decision) -> str:
     """What the agent says. The digits are always read back."""
     if decision.action == OPEN:
         r = decision.record
-        return f"I heard {spaced(r.serial)}. That's a {r.model}, built {r.built}, firmware {r.firmware}."
+        return f"I heard {spaced(r.serial)}. That's the {r.model}, built {r.built}, firmware {r.firmware}."
     if decision.action == CONFIRM:
         return f"I think I heard {spaced(decision.record.serial)}, but I'm not sure. Is that right?"
     if decision.action == OFFER:

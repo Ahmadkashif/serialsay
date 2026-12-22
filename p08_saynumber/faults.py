@@ -19,7 +19,7 @@ from p08_saynumber.batches import store_for
 from p08_saynumber.console import kv, pct
 
 
-# [S21] each fault prints healthy against broken, and returns both
+# [S22] each fault prints healthy against broken, and returns both
 def no_blank(args) -> dict:
     """Merge repeats with no blank to keep real doubles apart."""
     path = [6, 6, 0, 6, 1, 1]
@@ -32,14 +32,15 @@ def no_blank(args) -> dict:
 
 def too_much_stride(args) -> dict:
     """A stride so big that there are fewer frames than digits."""
-    label, frames = [d + 1 for d in (5, 5, 0, 2, 9, 1, 8, 3)], 320
+    label, frames = [d + 1 for d in (5, 5, 0, 2, 9, 1, 8, 3)], 240        # 8 digits in 2.4 seconds
     out = {}
     for stride in (4, 32):
         left = math.ceil(frames / stride)
         scores = torch.zeros(left, 11).log_softmax(-1)
-        out[stride] = float(-ctc.log_prob(scores, label))
+        loss = float(-ctc.log_prob(scores, label))
+        out[stride] = loss if loss < -ctc.IMPOSSIBLE / 2 else math.inf       # no path at all
         kv(f"stride {stride}: {left} frames for {ctc.frames_needed(label)} needed, loss", f"{out[stride]:.1f}")
-    return {"healthy": round(out[4], 2), "broken": "infinite"}
+    return {"healthy": round(out[4], 2), "broken": "infinite" if math.isinf(out[32]) else round(out[32], 2)}
 
 
 def no_log(args) -> dict:

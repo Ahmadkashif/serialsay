@@ -99,7 +99,7 @@ def summary(desk: Desk, sure_margin: float) -> dict:
             "not_on_file": {"calls": len(strangers), "wrong_opened": int(sum(strangers))}}
 
 
-# [S21] the trap: open whatever is nearest, without asking
+# [S22] the trap: open whatever is nearest, without asking
 def open_nearest(desk: Desk) -> dict:
     right = wrong = strangers = 0
     for h, on_file in zip(desk.heard, desk.calls.on_file):
@@ -113,6 +113,7 @@ def open_nearest(desk: Desk) -> dict:
             "not_on_file": desk.calls.on_file.count(False)}
 
 
+# [S20] a bigger margin asks more often and opens fewer wrong records
 def margin_curve(desks: list[Desk], margins=MARGINS) -> list[dict]:
     """Wrong records against questions asked, as the margin grows. Pooled over the desks given."""
     rows = []

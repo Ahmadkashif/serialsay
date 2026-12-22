@@ -62,7 +62,7 @@ def runs(rng: np.random.Generator, count: int, check: bool) -> list[str]:
     return serials
 
 
-# [S20] real serials that differ from this one in a single digit
+# [S21] real serials that differ from this one in a single digit
 def neighbours(serial: str, count: int, rng: np.random.Generator, taken: set) -> list[str]:
     options = [serial[:i] + str(d) + serial[i + 1:] for i in range(len(serial)) for d in range(10)
                if str(d) != serial[i]]

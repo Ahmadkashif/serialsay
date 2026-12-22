@@ -25,7 +25,7 @@ LOCAL_PATH = re.compile(re.escape(str(PROJECT_DIR.parent)) + r"/")
 MOST_WORKERS = 4
 
 # Everything the deck shows, in order. `all` saves each printout to outputs/<name>.txt.
-# Training, `margin` and `latency` are left out: they are run once, and timing needs a quiet machine.
+# Training is left out.
 ALL_RUNS = [
     ("ctc", ["ctc"]), ("cells", ["cells"]), ("strings", ["strings"]),
     ("eval_ctc", ["eval", "--set", "serial", "--line", "both", "--save", "ctc"]),
@@ -33,9 +33,12 @@ ALL_RUNS = [
     ("eval_fsdd", ["eval", "--set", "fsdd", "--snr", "20", "--save", "fsdd"]),
     ("lengths", ["lengths"]), ("encoders", ["encoders"]), ("beam", ["beam"]),
     ("desk", ["desk"]), ("density", ["density"]),
-    ("lookup", ["lookup"]), ("faults", ["faults"]),
+    ("lookup", ["lookup", "--serial", "12485860"]), ("faults", ["faults"]),
     ("demo", ["demo", "--no-pause", "--no-play"]), ("report", ["report"]),
 ]
+
+# Run once, by name: `all --only margin`. The margin is frozen before any test call is scored.
+ONE_TIME_RUNS = [("margin", ["margin"]), ("latency", ["latency"])]
 
 
 class Tee:
@@ -60,12 +63,12 @@ def run_logged(name: str, argv: list[str]) -> None:
 
 
 def run_all(args) -> None:
-    for name, argv in ALL_RUNS:
+    for name, argv in ALL_RUNS + [r for r in ONE_TIME_RUNS if r[0] in (args.only or [])]:
         if not args.only or name in args.only:
             if c.window_held_by_other() and args.workers > 1:
                 print("(another worker holds the quiet window: one process only)")
             workers = 1 if c.window_held_by_other() else args.workers
-            takes_workers = argv[0] in ("eval", "lengths", "encoders", "beam", "desk", "density")
+            takes_workers = argv[0] in ("eval", "lengths", "encoders", "beam", "desk", "density", "margin")
             run_logged(name, argv + (["--workers", str(workers)] if takes_workers and workers > 1 else []))
 
 

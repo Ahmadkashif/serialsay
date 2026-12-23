@@ -91,3 +91,7 @@ Trained models are not committed. Train `ctc`, `attention`, `ctc-short`, `attent
 ## Licence
 
 Code and docs: MIT (see `LICENSE`). Third-party data and anything derived from it keep their own licences, listed in `NOTICE.md`.
+
+## Contributing
+
+Commits and pull requests follow `~/Desktop/code/GITHUB-WORKFLOW.md`. Read it before any git or GitHub command.

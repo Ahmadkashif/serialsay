@@ -1,0 +1,17 @@
+$ ./vl -m p08_saynumber density
+
+== 1,800 phone calls, same audio, more and more similar serials on file ==
+neighbours per caller  records  one-off misses  right one first  in top 3  hidden misses  wrong opened
+---------------------  -------  --------------  ---------------  --------  -------------  ------------
+0                         2000             293           100.0%    100.0%              0             0
+1                         2000             293            99.3%     99.7%              1             0
+3                         2280             293            96.6%     97.3%              8             2
+10                        6480             293            90.1%     92.2%             28             6
+30                       18480             293            62.8%     70.0%            112            32
+
+== How close are the serials in each numbering scheme? ==
+scheme      real serials one digit away  a random wrong digit hits another record
+----------  ---------------------------  ----------------------------------------
+random                              0.0                                      0.0%
+runs                               18.4                                     20.8%
+runs+check                          0.0                                      0.0%

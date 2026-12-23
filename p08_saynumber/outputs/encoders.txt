@@ -1,0 +1,8 @@
+$ ./vl -m p08_saynumber encoders
+
+== Same strings, same steps, three encoders. 3 to 6 digits, clean 16 kHz ==
+encoder            weights  CER, 20 dB  CER, 10 dB  CER, 5 dB
+-----------------  -------  ----------  ----------  ---------
+GRU                654,571        3.1%        4.4%       5.7%
+LSTM               868,587        3.3%        3.7%       6.0%
+convolutions only  665,351        3.6%        4.1%       5.9%

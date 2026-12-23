@@ -1,0 +1,2 @@
+$ ./vl -m p08_saynumber report
+wrote REPORT.md and 7 plots

@@ -1,0 +1,17 @@
+$ ./vl -m p08_saynumber beam
+
+== 600 serials on a phone line ==
+noise  decoder  digit errors  whole string right  time per call
+-----  -------  ------------  ------------------  -------------
+20 dB   greedy          3.7%               74.8%
+20 dB   beam 2          3.7%               74.8%           1 ms
+20 dB   beam 8          3.7%               74.8%           3 ms
+20 dB  beam 32          3.7%               74.8%          12 ms
+10 dB   greedy          4.4%               70.3%
+10 dB   beam 2          4.3%               70.3%           1 ms
+10 dB   beam 8          4.3%               70.3%           3 ms
+10 dB  beam 32          4.3%               70.5%          12 ms
+5 dB    greedy          6.2%               60.3%
+5 dB    beam 2          6.2%               60.7%           1 ms
+5 dB    beam 8          6.2%               60.5%           3 ms
+5 dB   beam 32          6.2%               60.5%          12 ms

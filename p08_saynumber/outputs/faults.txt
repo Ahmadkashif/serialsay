@@ -1,0 +1,33 @@
+$ ./vl -m p08_saynumber faults
+
+== no-blank: Merge repeats with no blank to keep real doubles apart. ==
+with a blank between the fives                     550
+without it                                         50
+
+== too-much-stride: A stride so big that there are fewer frames than digits. ==
+stride 4: 60 frames for 9 needed, loss             109.2
+stride 32: 8 frames for 9 needed, loss             inf
+
+== no-log: Multiply plain probabilities along a long call. ==
+1200 frames at 0.5, multiplied                     0.0
+the same in logs                                   -831.8
+
+== no-mask: Let attention look at the padding. ==
+CER with the mask                                  8.6%
+CER without it                                     9.2%
+share of attention on frames that don't exist      4.92%
+
+== no-clipping: Train fast without a cap on the step. ==
+gru, clip off: loss at the end, 3 seeds            1.72, 1.78, 2.26
+gru, clip 1.0: loss at the end, 3 seeds            1.13, 1.79, 0.47
+rnn, clip off: loss at the end, 3 seeds            2.72, 2.73, 2.73
+rnn, clip 1.0: loss at the end, 3 seeds            2.63, 2.73, 2.75
+
+== speaker-leak: Score the model on people it was trained on. ==
+CER on 200 strings from train speakers, 10 dB      4.2%
+CER on 200 strings from test speakers, 10 dB       3.5%
+
+== open-nearest: Skip the question and open the closest record. ==
+wrong record opened when it asks                   0.0%
+wrong record opened when it doesn't                22.5%
+callers not on file who got someone else's record  100.0%

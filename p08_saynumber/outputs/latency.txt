@@ -1,0 +1,13 @@
+$ ./vl -m p08_saynumber latency --busy "cores 0-7 25% busy"
+
+== 60 serials of 8 to 12 digits, 1 thread ==
+stage        median ms  95th percentile ms
+-----------  ---------  ------------------
+features           2.1                 3.0
+network           18.2                23.0
+greedy             0.1                 0.2
+beam search        2.7                 3.8
+lookup             0.8                 2.6
+audio per call, median                             6.5 s
+real-time factor (compute time / audio time)       0.0037
+machine load before the run                        cores 0-7 25% busy

@@ -1,0 +1,8 @@
+$ ./vl -m p08_saynumber eval --set fsdd --snr 20 --save fsdd
+
+== ctc: digit errors (CER) and whole strings right ==
+test set                   digit errors  95% range  whole string right   95% range
+-------------------------  ------------  ---------  ------------------  ----------
+fsdd, clean 16 kHz, 20 dB          4.4%   1% to 8%               69.7%  48% to 88%
+
+One digit is one word, so WER is the same number as CER here.

@@ -1,0 +1,93 @@
+$ ./vl -m p08_saynumber demo --no-pause --no-play
+
+==============================================================================
+ STEP 1 of 8  The caller reads a serial
+==============================================================================
+A technician is on hold. The engineer has three systems to search.
+
+noise                                              20 dB below the voice, phone line
+  audio: good.wav
+said   1 5 1 0 9 6 4 1 0 5 5 5
+heard  1 5 1 0 9 6 4 1 0 5 5 5
+AGENT  "I heard 151 096 410 555. That's the Elm 70, built 2025-02-10, firmware 1.4.2."
+
+==============================================================================
+ STEP 2 of 8  What the network wrote
+==============================================================================
+25 guesses a second. A dot is the blank. Merge repeats, drop the dots.
+
+.......1..............5................1................0..................9
+....................6...........4.............1............00...............
+..5..............5...............5............
+
+after collapsing                                  151096410555
+
+==============================================================================
+ STEP 3 of 8  One digit wrong (a call picked to show it)
+==============================================================================
+noise                                              20 dB below the voice, phone line
+  audio: near.wav
+said   7 3 7 7 8 0 3 6 7 4
+heard  7 3 7 7 8 0 3 8 7 4
+                     S
+AGENT  "I heard 737 780 387 4. No exact match. The closest: 737 780 367 4, or 737 785 367 4. Is it one of these?"
+Nothing opens until the technician says which one.
+
+==============================================================================
+ STEP 4 of 8  A serial that isn't on file (picked)
+==============================================================================
+noise                                              20 dB below the voice, phone line
+  audio: stranger.wav
+said   2 5 7 1 5 1 4 6 5 7
+heard  2 5 7 1 5 1 4 6 5 7
+AGENT  "I heard 257 151 465 7. No exact match. The closest: 251 151 465 7. Is it one of these?"
+None of these is right, and the caller can say so.
+
+==============================================================================
+ STEP 5 of 8  The miss that asking can't catch (picked)
+==============================================================================
+noise                                              20 dB below the voice, phone line
+  audio: hidden.wav
+said   1 2 4 4 9 9 6 9
+heard  1 2 4 4 9 9 2 9
+                   S
+AGENT  "I think I heard 124 499 29, but I'm not sure. Is that right?"
+The wrong digit made another real serial. It's an exact match, so no search ran.
+
+==============================================================================
+ STEP 6 of 8  How often that happens
+==============================================================================
+numbering   a random wrong digit hits another record
+----------  ----------------------------------------
+random                                          0.0%
+runs                                           20.8%
+runs+check                                      0.0%
+
+==============================================================================
+ STEP 7 of 8  Longer than it was trained on
+==============================================================================
+
+ctc-short, trained on 3 to 6 digits. Its worst answer on 8 to 10:
+said   5 9 8 1 9 7 3 1 0
+heard  5 9 2 5 9 7 2 5 0
+           S S     S S
+
+attention-short, trained on 3 to 6 digits. Its worst answer on 8 to 10:
+said   5 4 2 7 5 3 2 2 7
+heard  5 4 - - 4 3 - 4 7
+           D D S   D S
+
+==============================================================================
+ STEP 8 of 8  The scoreboard
+==============================================================================
+600 calls each, phone line  exact match  one digit off, recovered  hidden misses  wrong opened
+--------------------------  -----------  ------------------------  -------------  ------------
+random serials, 20 dB             74.8%                  73 of 73              0             0
+random serials, 10 dB             70.3%                101 of 101              0             0
+random serials, 5 dB              60.5%                118 of 119              1             0
+numbered in runs, 20 dB           73.3%                  74 of 92             24             4
+numbered in runs, 10 dB           69.3%                 84 of 100             22             6
+numbered in runs, 5 dB            60.7%                 94 of 115             27             6
+runs + check digit, 20 dB         79.7%                  87 of 87              1             0
+runs + check digit, 10 dB         75.0%                  94 of 94              0             0
+runs + check digit, 5 dB          67.3%                  95 of 95              1             0

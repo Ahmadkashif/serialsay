@@ -20,3 +20,7 @@ No speaker codes are stored in this repo. No ESC-50 audio is used in this build.
 ## In the deck, outside this repo
 
 The deck's call clips come from Speech Commands v0.02 (CC BY 4.0), joined, mixed with noise and passed through a simulated phone line.
+
+## Telemetry in onnxruntime
+
+The shared environment has onnxruntime 1.31.1, which includes a client for Microsoft's telemetry collector and keeps a device ID and an event queue in `~/.cache/Microsoft/DeveloperTools/.onnxruntime/`. `./vl` sets `ORT_DISABLE_TELEMETRY=1`, so any run here that loads onnxruntime, directly or through another library, leaves it off. In a test with a fresh cache folder, that setting stopped it writing either file. Runs made before 24 December 2026 did not have it set.

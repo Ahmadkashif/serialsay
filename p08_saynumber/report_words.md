@@ -68,6 +68,8 @@ CTC did not notice the longer strings. Attention trained on short ones wrote at 
 
 ![Attention, a longer string](p08_saynumber/outputs/attention_long.png)
 
+The picture shows how digits go missing. On 502828014 it looks at both 2s at once, then at both 8s, so 2828 comes out as 28.
+
 ## Three encoders
 
 Same strings, same number of steps, 3 to 6 digits, clean audio.

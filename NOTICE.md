@@ -8,8 +8,8 @@ These files in `p08_saynumber/outputs/` hold scores, counts, plots and printouts
 
 | Files | Source | Licence |
 |---|---|---|
-| Everything in `outputs/` except `ctc*`, `cells*` and `lookup*` | Speech Commands v0.02, Pete Warden, Google, https://arxiv.org/abs/1804.03209. Digit clips and the `_background_noise_` recordings, joined and mixed by us | CC BY 4.0 |
-| `fsdd*` | Free Spoken Digit Dataset (FSDD), Zohar Jackson and others, https://github.com/Jakobovski/free-spoken-digit-dataset | CC BY-SA 4.0 |
+| Everything in `outputs/` except `ctc*`, `cells*`, `lookup*` and `eval_fsdd*` | Speech Commands v0.02, Pete Warden, Google, https://arxiv.org/abs/1804.03209. Digit clips and the `_background_noise_` recordings, joined and mixed by us | CC BY 4.0 |
+| `eval_fsdd*` | Free Spoken Digit Dataset (FSDD), Zohar Jackson and others, https://github.com/Jakobovski/free-spoken-digit-dataset | CC BY-SA 4.0 |
 
 No speaker codes are stored in this repo. No ESC-50 audio is used in this build.
 

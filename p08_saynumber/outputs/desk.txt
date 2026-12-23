@@ -1,0 +1,31 @@
+$ ./vl -m p08_saynumber desk
+
+== Random serials, one planted neighbour each. 600 calls, phone line ==
+noise  exact match  one-off, first  one-off, top 3  hidden misses  wrong opened  asked
+-----  -----------  --------------  --------------  -------------  ------------  -----
+20 dB        74.8%        72 of 73        73 of 73              0             0  47.3%
+10 dB        70.3%      101 of 101      101 of 101              0             0  53.7%
+5 dB         60.5%      118 of 119      118 of 119              1             0  65.5%
+
+== Serials numbered in runs. 600 calls, phone line ==
+noise  exact match  one-off, first  one-off, top 3  hidden misses  wrong opened  asked
+-----  -----------  --------------  --------------  -------------  ------------  -----
+20 dB        73.3%        74 of 92        74 of 92             24             4  49.7%
+10 dB        69.3%       84 of 100       84 of 100             22             6  53.7%
+5 dB         60.7%       93 of 115       94 of 115             27             6  63.0%
+
+== Serials numbered in runs, with a check digit. 600 calls, phone line ==
+noise  exact match  one-off, first  one-off, top 3  hidden misses  wrong opened  asked
+-----  -----------  --------------  --------------  -------------  ------------  -----
+20 dB        79.7%        87 of 87        87 of 87              1             0  47.3%
+10 dB        75.0%        92 of 94        94 of 94              0             0  51.2%
+5 dB         67.3%        94 of 95        95 of 95              1             0  59.5%
+
+== Random serials, clean 16 kHz audio ==
+noise  exact match  one-off, first  one-off, top 3  hidden misses  wrong opened  asked
+-----  -----------  --------------  --------------  -------------  ------------  -----
+20 dB        78.5%        66 of 67        67 of 67              0             0  43.3%
+10 dB        71.3%        86 of 87        86 of 87              1             0  50.5%
+5 dB         62.2%      118 of 119      118 of 119              1             0  63.0%
+
+Margin 1.5. 'Hidden misses' are misheard serials that match another real record.

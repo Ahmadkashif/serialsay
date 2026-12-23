@@ -1,0 +1,23 @@
+$ ./vl -m p08_saynumber ctc
+
+== Every path, 5 frames and 3 symbols: 243 paths ==
+label    paths  added up slowly  forward table
+-------  -----  ---------------  -------------
+(empty)      1         0.000978       0.000978
+1           15         0.032794       0.032794
+2           15         0.037176       0.037176
+11          15         0.050825       0.050825
+12          35         0.061986       0.061986
+21          35         0.147807       0.147807
+22          15         0.063174       0.063174
+111          1         0.005022       0.005022
+112          7         0.006757       0.006757
+121         28         0.121960       0.121960
+122          7         0.003246       0.003246
+211          7         0.069364       0.069364
+labels compared                                    25
+largest difference in log probability              8.9e-16
+
+== Against torch.nn.functional.ctc_loss, 100 random batches ==
+largest relative difference in the loss            8.2e-08  (limit 1e-4)
+largest relative difference in the gradient        2.3e-05  (limit 1e-3)

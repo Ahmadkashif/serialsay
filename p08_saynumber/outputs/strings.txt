@@ -1,0 +1,14 @@
+$ ./vl -m p08_saynumber strings
+
+== Speech Commands digits ==
+split  clips  speakers  with all ten digits
+-----  -----  --------  -------------------
+train  28373      1935                  379
+val     3643       246                   46
+test    4107       241                   56
+
+== 4 strings from test speakers ==
+2913676         4.3 s  digits start at 0.1 0.6 1.3 1.9 2.3 3.0 3.6  test_0.wav
+0234343         4.3 s  digits start at 0.1 0.8 1.4 1.8 2.3 2.8 3.8  test_1.wav
+43111           3.3 s  digits start at 0.1 0.7 1.3 2.0 2.7  test_2.wav
+454             1.7 s  digits start at 0.1 0.6 1.1  test_3.wav

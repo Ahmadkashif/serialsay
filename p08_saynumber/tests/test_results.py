@@ -7,7 +7,6 @@ import numpy as np
 import pytest
 
 from p08_saynumber import store
-from p08_saynumber.report import clipping_rows
 
 CER_LIMIT = 0.05
 RTF_LIMIT = 0.1
@@ -44,9 +43,11 @@ def test_faster_than_real_time():
     assert store.load("latency")["rtf"] < RTF_LIMIT
 
 
-def test_clipping_steadies_the_plain_rnn():
-    rows = {(r["encoder"], bool(r["clip"])): r for r in clipping_rows(store.load("clipping_rnn"))}
-    assert rows["rnn", True]["jump"] < rows["rnn", False]["jump"]
+def test_clipping_helps_the_gru_on_average():
+    """Nothing exploded without it, so this checks the measured effect: fewer errors after the same steps."""
+    trials = store.load("clipping_gru")
+    errors = {clip: np.mean([t["cer"] for t in trials if t["clip"] == clip]) for clip in (0.0, 1.0)}
+    assert errors[1.0] < errors[0.0]
 
 
 def test_wrong_records_stay_rare_on_the_headline_table():

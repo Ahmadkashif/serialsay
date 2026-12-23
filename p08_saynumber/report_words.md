@@ -42,6 +42,8 @@ When machines are numbered in runs, a wrong digit often lands on another real ma
 
 The margin is the gap between the best two readings. It is set on validation speakers, with serials numbered in runs: the smallest margin that keeps wrong records at or under 0.5% of calls.
 
+On the test calls it did not fully hold for serials in runs: 16 wrong records in 1,800 calls, or 0.9%. With random serials, or with a check digit, no wrong record opened. The price is questions: the caller gets one in about half of all calls.
+
 ![Margin](p08_saynumber/outputs/margin.png)
 
 ## All scores
@@ -57,6 +59,8 @@ The margin is the gap between the best two readings. It is set on validation spe
 `ctc-short` and `attention-short` saw only 3 to 6 digits. The other two saw 3 to 12. Clean audio, 20 dB.
 
 {lengths}
+
+CTC did not notice the longer strings. Attention trained on short ones wrote at most 9 digits, usually 7. It keeps the start and the end and skips the middle. Trained on every length, attention does as well as CTC. So "attention can't handle long strings" is too strong: it can't handle lengths it never saw.
 
 ![Digit errors by length](p08_saynumber/outputs/lengths.png)
 
@@ -76,7 +80,14 @@ A high learning rate (0.01), 500 steps, three seeds.
 
 {clipping}
 
+We expected runs without clipping to blow up. None did. The Adam optimizer already evens out the size of each step, which is our best explanation, not something we tested. Clipping still helped the GRU on two seeds of three. The plain network learned nothing in 500 steps, with or without it. In the main training run the gradient peaked in the first few hundred steps, and clipping was on throughout.
+
 ![Clipping](p08_saynumber/outputs/clipping.png)
+
+## Two things that did not matter here
+
+- **Beam search.** It changed almost no answers, because the network is sure of most frames. We keep it for the runner-up reading, which the margin needs.
+- **Testing on training speakers.** Usually that flatters a model. Here it scored 4.2% on training voices and 3.5% on new ones (200 strings each, 10 dB). With 1,935 training voices, a new one is nothing special. The headline still uses new speakers only.
 
 ## Speed
 

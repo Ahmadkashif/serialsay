@@ -1,0 +1,13 @@
+$ ./vl -m p08_saynumber eval --set serial --line both --save ctc
+
+== ctc: digit errors (CER) and whole strings right ==
+test set                     digit errors  95% range  whole string right   95% range
+---------------------------  ------------  ---------  ------------------  ----------
+serial, clean 16 kHz, 20 dB          3.0%   2% to 4%               78.5%  70% to 85%
+serial, clean 16 kHz, 10 dB          4.2%   3% to 6%               71.3%  62% to 79%
+serial, clean 16 kHz, 5 dB           6.0%   4% to 8%               62.2%  53% to 70%
+serial, phone line, 20 dB            3.7%   2% to 5%               74.8%  66% to 82%
+serial, phone line, 10 dB            4.3%   3% to 6%               70.3%  61% to 78%
+serial, phone line, 5 dB             6.2%   5% to 8%               60.5%  52% to 69%
+
+One digit is one word, so WER is the same number as CER here.

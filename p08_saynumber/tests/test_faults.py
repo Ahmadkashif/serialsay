@@ -28,4 +28,10 @@ def test_plain_probabilities_vanish_and_logs_do_not():
 def test_saved_faults_show_their_clues():
     found = store.load("faults")
     assert found["no-mask"]["leaked"] > 0
-    assert found["speaker-leak"]["broken"] < found["speaker-leak"]["healthy"]
+    assert found["no-mask"]["broken"] > found["no-mask"]["healthy"]
+
+
+def test_with_many_training_voices_the_speaker_leak_is_small():
+    """P5 trained on five people and the leak was huge. Here there are 1,935, and it doesn't show."""
+    found = store.load("faults")["speaker-leak"]
+    assert abs(found["broken"] - found["healthy"]) < 0.03

@@ -1,0 +1,13 @@
+$ ./vl -m p08_saynumber eval --model attention --set serial --line both --save attention
+
+== attention: digit errors (CER) and whole strings right ==
+test set                     digit errors  95% range  whole string right   95% range
+---------------------------  ------------  ---------  ------------------  ----------
+serial, clean 16 kHz, 20 dB          3.2%   2% to 4%               78.8%  71% to 86%
+serial, clean 16 kHz, 10 dB          4.4%   3% to 6%               71.2%  62% to 79%
+serial, clean 16 kHz, 5 dB           6.3%   5% to 8%               63.0%  54% to 71%
+serial, phone line, 20 dB            3.7%   2% to 5%               76.7%  69% to 84%
+serial, phone line, 10 dB            5.0%   4% to 7%               69.7%  61% to 77%
+serial, phone line, 5 dB             6.9%   5% to 9%               60.7%  51% to 69%
+
+One digit is one word, so WER is the same number as CER here.
